@@ -10,14 +10,17 @@
 
 ## Устройство
 
-- `public/` — статика без сборки (сейчас — страница-заглушка).
-- `server.mjs` — локальный сервер для проверки.
-- `vercel.json` — настройки Vercel, `.github/workflows/pages.yml` — публикация демо.
+- Next.js 16 (App Router) + TypeScript, pnpm. Лендинг в режиме AWWWARDS: GSAP (ScrollTrigger, SplitText, Flip), Lenis, three.js через react-three-fiber.
+- `src/core/slots.ts` — расчёт свободных окон врача (тесты в `tests/`).
+- `src/data/clinic.ts` — демо-данные клиники до подключения базы данных.
+- `src/components/` — секции лендинга, WebGL-сцена (`Scene.tsx`), прелоадер, курсор.
+- Демо на GitHub Pages — статический экспорт (`pnpm build:demo`).
 
 ## Локально
 
 ```bash
-node server.mjs
+pnpm install
+pnpm dev
 ```
 
-Сайт откроется на http://localhost:5270.
+Сайт откроется на http://localhost:5270. Тесты — `pnpm test`, сборка — `pnpm build`.
