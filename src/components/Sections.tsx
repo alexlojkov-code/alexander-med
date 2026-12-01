@@ -1,7 +1,7 @@
 // Направления карточками, как проходит визит, подвал с контактами.
 import { clinic, doctors, formatPrice, procedures } from '@/data/clinic';
 import { BookLink } from './Book';
-import { SlotMark } from './Logo';
+import { LogoMark } from './Logo';
 import { Icon, directionIcon } from './Icon';
 
 export function Procedures() {
@@ -19,7 +19,7 @@ export function Procedures() {
           const items = procedures.filter((p) => p.direction === dir);
           const doc = doctors.find((d) => d.procedures.includes(items[0].slug))!;
           return (
-            <li key={dir} className="card procs__card">
+            <li key={dir} className="card liquid liquid--solid procs__card">
               <div className="card__top">
                 <span className="card__icon">
                   <Icon name={directionIcon[dir] ?? 'heart'} />
@@ -70,7 +70,7 @@ export function Visit() {
       </div>
       <ol className="visit__steps">
         {steps.map(([t, d, icon], i) => (
-          <li key={t} className="card visit__step">
+          <li key={t} className="card liquid liquid--solid visit__step">
             <div className="card__top">
               <span className="card__icon">
                 <Icon name={icon} />
@@ -131,10 +131,10 @@ export function Contacts() {
         </div>
         <div className="contacts__col">
           <div className="contacts__social">
-            <a href="#zapis" className="contacts__round" aria-label="Telegram (бот подключим на этапе 4)">
+            <a href="#zapis" className="contacts__round liquid liquid--dark" aria-label="Telegram (бот подключим на этапе 4)">
               <Icon name="telegram" />
             </a>
-            <a href="#kontakty" className="contacts__round" aria-label="Instagram (ссылка появится позже)">
+            <a href="#kontakty" className="contacts__round liquid liquid--dark" aria-label="Instagram (ссылка появится позже)">
               <Icon name="instagram" />
             </a>
           </div>
@@ -145,7 +145,7 @@ export function Contacts() {
 
       <div className="contacts__foot">
         <span className="logo">
-          <SlotMark />
+          <LogoMark />
           <span className="logo__word">Alexander Med</span>
         </span>
         <p className="contacts__muted">Тестовый проект: врачи, цены и контакты вымышленные.</p>

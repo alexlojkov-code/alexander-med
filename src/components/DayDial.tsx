@@ -153,7 +153,7 @@ export default function DayDial() {
               </div>
               <p className="dial__day">{data.label}</p>
             </div>
-            <div className="dial__panel" key={active}>
+            <div className="dial__panel liquid" data-liquid="2" data-liquid-blur="8" key={active}>
               <h3 className="visually-hidden">{String(data.hours[active]).padStart(2, '0')}:00</h3>
               <HourRows rows={data.rows[active]} />
             </div>
@@ -162,7 +162,7 @@ export default function DayDial() {
           {/* Полный список для телефонов, клавиатуры и экранных дикторов. */}
           <ol className="dial__list" aria-label={`Расписание: ${data.label}`}>
             {data.hours.map((h, i) => (
-              <li key={h} className="dial__list-hour">
+              <li key={h} className="dial__list-hour liquid liquid--solid">
                 <h3 className="dial__list-time num">{String(h).padStart(2, '0')}:00</h3>
                 <HourRows rows={data.rows[i]} />
               </li>

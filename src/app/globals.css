@@ -132,7 +132,7 @@ button, select { font: inherit; color: inherit; }
 
 .icon { width: 22px; height: 22px; flex: none; }
 
-html:not(.js) .preloader, html:not(.js) .cursor { display: none; }
+html:not(.js) .preloader { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }

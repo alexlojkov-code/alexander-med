@@ -38,7 +38,7 @@ export function BookToast() {
     return () => window.removeEventListener('am:book', on);
   }, []);
   return (
-    <div className={`toast${msg ? ' is-open' : ''}`} role="status" aria-live="polite">
+    <div className={`toast liquid liquid--dark${msg ? ' is-open' : ''}`} role="status" aria-live="polite">
       <span className="toast__slot" aria-hidden="true" />
       <p>{msg}</p>
     </div>

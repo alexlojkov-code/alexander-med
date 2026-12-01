@@ -10,10 +10,10 @@
 
 ## Устройство
 
-- Next.js 16 (App Router) + TypeScript, pnpm. Лендинг в режиме AWWWARDS: GSAP (ScrollTrigger, SplitText, Flip), Lenis, three.js через react-three-fiber.
+- Next.js 16 (App Router) + TypeScript, pnpm. Лендинг в режиме AWWWARDS: GSAP (ScrollTrigger, SplitText, Flip), Lenis, three.js через react-three-fiber, liquid glass на SVG-фильтрах.
 - `src/core/slots.ts` — расчёт свободных окон врача (тесты в `tests/`).
 - `src/data/clinic.ts` — демо-данные клиники до подключения базы данных.
-- `src/components/` — секции лендинга, WebGL-сцена (`Scene.tsx`), прелоадер, курсор.
+- `src/components/` — секции лендинга, WebGL-фон (`Scene.tsx`), прелоадер с появлением логотипа, liquid glass (`LiquidGlass.tsx`), логотип (`Logo.tsx`).
 - Демо на GitHub Pages — статический экспорт (`pnpm build:demo`).
 
 ## Локально

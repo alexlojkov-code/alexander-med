@@ -7,7 +7,7 @@ import { nearestOpenDay, type DaySlots } from '@/data/clinic';
 import { toHHMM } from '@/core/slots';
 import { BookLink } from './Book';
 import { Icon } from './Icon';
-import { SlotMark } from './Logo';
+import { LogoMark } from './Logo';
 
 // «Кардиолог» → «кардиолог», но «ЛОР-врач» остаётся как есть.
 const lowerFirst = (s: string) => (/^[А-ЯЁ][а-яё]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s);
@@ -110,26 +110,26 @@ export default function Hero() {
       </div>
 
       <div className="hero__stage">
-        <span className="hero__chip hero__float hero__depth hero__chip--a" data-depth="1.4" aria-hidden="true">
+        <span className="hero__chip liquid hero__float hero__depth hero__chip--a" data-liquid="1" data-depth="1.4" aria-hidden="true">
           <Icon name="heart" />
         </span>
-        <span className="hero__chip hero__float hero__depth hero__chip--b" data-depth="2" aria-hidden="true">
+        <span className="hero__chip liquid hero__float hero__depth hero__chip--b" data-liquid="1" data-depth="2" aria-hidden="true">
           <span className="hero__avatar">{current ? initials(current.doctor.name) : 'AM'}</span>
         </span>
-        <span className="hero__chip hero__float hero__depth hero__chip--c" data-depth="1.1" aria-hidden="true">
+        <span className="hero__chip liquid hero__float hero__depth hero__chip--c" data-liquid="1" data-depth="1.1" aria-hidden="true">
           <Icon name="shield" />
         </span>
-        <span className="hero__chip hero__float hero__depth hero__chip--d" data-depth="1.7" aria-hidden="true">
+        <span className="hero__chip liquid hero__float hero__depth hero__chip--d" data-liquid="1" data-depth="1.7" aria-hidden="true">
           <Icon name="clock" />
         </span>
-        <span className="hero__chip hero__float hero__depth hero__chip--e" data-depth="0.8" aria-hidden="true">
+        <span className="hero__chip liquid hero__float hero__depth hero__chip--e" data-liquid="1" data-depth="0.8" aria-hidden="true">
           <Icon name="calendar" />
         </span>
 
-        <div className="hero__panel">
+        <div className="hero__panel liquid" data-liquid="2" data-liquid-blur="5">
           <div className="panel__bar">
             <span className="panel__brand">
-              <SlotMark size={26} />
+              <LogoMark size={26} />
               Alexander Med
             </span>
             <span className="panel__tabs" aria-hidden="true">
@@ -152,7 +152,7 @@ export default function Hero() {
             ))}
           </p>
 
-          <div className="hero__card hero__card--doctor hero__float hero__depth" data-depth="0.6">
+          <div className="hero__card hero__card--doctor liquid hero__float hero__depth" data-liquid="1" data-liquid-blur="8" data-depth="0.6">
             <span className="hero__avatar hero__avatar--lg">{current ? initials(current.doctor.name) : 'AM'}</span>
             <span>
               <span className="hero__card-title">{current?.doctor.name ?? 'Врачи клиники'}</span>
@@ -164,13 +164,13 @@ export default function Hero() {
             </span>
           </div>
 
-          <div className="hero__card hero__card--dark hero__float hero__depth" data-depth="0.9">
+          <div className="hero__card hero__card--dark liquid liquid--dark hero__float hero__depth" data-liquid="1" data-liquid-blur="8" data-depth="0.9">
             <span className="hero__card-title">Свободно {dayWord.toLowerCase()}</span>
             <span className="hero__card-big num">{freeTotal}</span>
             <span className="hero__card-text">окон у шести врачей</span>
           </div>
 
-          <div className="hero__card hero__card--note hero__float hero__depth" data-depth="0.5">
+          <div className="hero__card hero__card--note liquid hero__float hero__depth" data-liquid="1" data-liquid-blur="8" data-depth="0.5">
             <span className="hero__card-title">Без очереди</span>
             <span className="hero__card-text">
               Следующий пациент записан только после окончания вашего приёма — время закреплено за вами.
@@ -178,7 +178,9 @@ export default function Hero() {
           </div>
 
           <form
-            className="hero__book hero__float"
+            className="hero__book liquid liquid--solid hero__float"
+            data-liquid="1"
+            data-liquid-blur="10"
             onSubmit={(e) => {
               e.preventDefault();
               window.dispatchEvent(
@@ -226,7 +228,6 @@ export default function Hero() {
           </form>
         </div>
 
-        <div className="hero__glass" id="glass-anchor" aria-hidden="true" />
       </div>
     </section>
   );

@@ -1,9 +1,7 @@
 'use client';
-// WebGL-слой (r3f): «аура» из размытых сфер + стеклянный знак-слот у панели первого экрана.
-// Грузится лениво после прелоадера; на телефоне — только аура, без стекла.
-import { useMemo, useRef } from 'react';
+// WebGL-слой (r3f): «аура» из размытых сфер, которые тянутся к курсору. Грузится лениво после прелоадера.
+import { useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Environment, Lightformer, MeshTransmissionMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 import { sceneState } from '@/lib/gsap';
 
@@ -88,117 +86,16 @@ function Aura() {
   );
 }
 
-function pillShape(w: number, h: number) {
-  const r = h / 2;
-  const s = new THREE.Shape();
-  s.moveTo(-w / 2 + r, -r);
-  s.lineTo(w / 2 - r, -r);
-  s.absarc(w / 2 - r, 0, r, -Math.PI / 2, Math.PI / 2, false);
-  s.lineTo(-w / 2 + r, r);
-  s.absarc(-w / 2 + r, 0, r, Math.PI / 2, (Math.PI * 3) / 2, false);
-  return s;
-}
-
-const haze = new THREE.Color('#dde3f3');
-
-function GlassSlot() {
-  const group = useRef<THREE.Group>(null);
-  const fill = useRef<THREE.Mesh>(null);
-  const { viewport, camera, size } = useThree();
-  const anchor = useRef<HTMLElement | null>(null);
-
-  const glassGeo = useMemo(() => {
-    const g = new THREE.ExtrudeGeometry(pillShape(3, 1), {
-      depth: 0.32, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.1, bevelSegments: 10, curveSegments: 48,
-    });
-    g.center();
-    return g;
-  }, []);
-  const fillGeo = useMemo(() => {
-    const g = new THREE.ExtrudeGeometry(pillShape(1.45, 0.5), {
-      depth: 0.12, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 6, curveSegments: 32,
-    });
-    g.center();
-    return g;
-  }, []);
-
-  useFrame((state, dt) => {
-    const g = group.current;
-    if (!g) return;
-    anchor.current ??= document.getElementById('glass-anchor');
-    const el = anchor.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const visible = r.bottom > -50 && r.top < size.height + 50 && r.width > 0;
-    g.visible = visible;
-    if (!visible) return;
-    const vp = viewport.getCurrentViewport(camera, [0, 0, 0]);
-    const cx = ((r.left + r.width / 2) / size.width - 0.5) * vp.width;
-    const cy = -((r.top + r.height / 2) / size.height - 0.5) * vp.height;
-    const scale = ((r.width / size.width) * vp.width) / 3.3;
-    g.position.set(cx, cy, 0);
-    g.scale.setScalar(scale);
-
-    const k = 1 - Math.pow(0.002, dt);
-    const tx = sceneState.reduced ? 0.2 : sceneState.pointerY * 0.3 + 0.2;
-    const ty = sceneState.reduced ? -0.35 : sceneState.pointerX * 0.5 - 0.35;
-    g.rotation.x += (tx - g.rotation.x) * k;
-    g.rotation.y += (ty - g.rotation.y) * k;
-    g.rotation.z = -0.12;
-    if (!sceneState.reduced) g.position.y += Math.sin(state.clock.elapsedTime * 0.8) * 0.05 * scale;
-    if (fill.current) fill.current.position.x = -0.62 + Math.sin(state.clock.elapsedTime * 0.5) * (sceneState.reduced ? 0 : 0.03);
-  });
-
-  return (
-    <group ref={group}>
-      <mesh geometry={glassGeo}>
-        <MeshTransmissionMaterial
-          samples={6}
-          resolution={512}
-          thickness={0.55}
-          roughness={0.1}
-          transmission={1}
-          ior={1.42}
-          chromaticAberration={0.08}
-          anisotropicBlur={0.2}
-          distortion={0.12}
-          distortionScale={0.4}
-          temporalDistortion={0.06}
-          backside
-          backsideThickness={0.3}
-          color="#f4f6fd"
-          background={haze}
-        />
-      </mesh>
-      <mesh ref={fill} geometry={fillGeo} position={[-0.62, 0, 0]}>
-        <meshStandardMaterial color="#2d5bd7" emissive="#2d5bd7" emissiveIntensity={0.3} roughness={0.3} />
-      </mesh>
-    </group>
-  );
-}
-
-export default function Scene({ glass }: { glass: boolean }) {
+export default function Scene() {
   return (
     <div className="scene" aria-hidden="true">
       <Canvas
-        dpr={[1, glass ? 1.75 : 1.25]}
-        gl={{ alpha: true, antialias: glass, powerPreference: 'high-performance' }}
+        dpr={[1, 1.5]}
+        gl={{ alpha: true, antialias: false, powerPreference: 'high-performance' }}
         camera={{ position: [0, 0, 10], fov: 30 }}
         onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
       >
         <Aura />
-        {glass && (
-          <>
-            <ambientLight intensity={0.7} />
-            <directionalLight position={[3, 4, 5]} intensity={1.4} />
-            <Environment resolution={256} frames={1}>
-              <Lightformer form="rect" intensity={3} position={[2, 3, 4]} scale={[6, 1.2, 1]} />
-              <Lightformer form="rect" intensity={1.5} position={[-4, -1, 3]} scale={[3, 5, 1]} color="#dde3f3" />
-              <Lightformer form="ring" intensity={2} position={[0, 0, -6]} scale={4} color="#2d5bd7" />
-            </Environment>
-            <GlassSlot />
-          </>
-        )}
       </Canvas>
     </div>
   );

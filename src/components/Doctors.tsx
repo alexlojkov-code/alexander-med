@@ -129,7 +129,7 @@ export default function Doctors() {
           {doctors.map((d) => {
             const f = free[d.slug];
             return (
-              <li key={d.slug} className="doc">
+              <li key={d.slug} className="doc liquid liquid--solid">
                 <button
                   type="button"
                   className="doc__open"

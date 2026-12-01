@@ -2,7 +2,7 @@
 // Ленивая загрузка WebGL: после прелоадера и только если браузер умеет WebGL.
 import dynamic from 'next/dynamic';
 import { useEffect, useState } from 'react';
-import { isFinePointer, isReducedMotion, sceneState, READY_EVENT } from '@/lib/gsap';
+import { isReducedMotion, sceneState, READY_EVENT } from '@/lib/gsap';
 
 const Scene = dynamic(() => import('./Scene'), { ssr: false });
 
@@ -16,17 +16,16 @@ function hasWebGL() {
 }
 
 export default function SceneLoader() {
-  const [mode, setMode] = useState<null | { glass: boolean }>(null);
+  const [on, setOn] = useState(false);
   useEffect(() => {
     if (!hasWebGL()) return;
     sceneState.reduced = isReducedMotion();
-    const glass = isFinePointer() && innerWidth >= 900;
     const start = () => {
       const idle = window.requestIdleCallback ?? ((cb: () => void) => setTimeout(cb, 200));
-      idle(() => setMode({ glass }));
+      idle(() => setOn(true));
     };
     if (document.documentElement.classList.contains('is-ready')) start();
     else window.addEventListener(READY_EVENT, start, { once: true });
   }, []);
-  return mode ? <Scene glass={mode.glass} /> : null;
+  return on ? <Scene /> : null;
 }
