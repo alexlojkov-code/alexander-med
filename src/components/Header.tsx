@@ -13,7 +13,7 @@ export default function Header() {
         <a href="#ceny">Цены</a>
         <a href="#kontakty">Контакты</a>
       </nav>
-      <BookLink className="slot-btn slot-btn--free header__cta">Записаться</BookLink>
+      <BookLink className="slot-btn slot-btn--glass header__cta">Записаться</BookLink>
     </header>
   );
 }

@@ -1,76 +1,86 @@
-// Статичные секции: процедуры и цены (день), как проходит визит, контакты (вечер).
+// Направления карточками, как проходит визит, подвал с контактами.
 import { clinic, doctors, formatPrice, procedures } from '@/data/clinic';
 import { BookLink } from './Book';
 import { SlotMark } from './Logo';
+import { Icon, directionIcon } from './Icon';
 
 export function Procedures() {
   const directions = [...new Set(procedures.map((p) => p.direction))];
   return (
     <section className="section procs" id="ceny" data-theme="day" aria-labelledby="procs-title">
-      <div className="procs__head">
+      <div className="section-head">
         <h2 id="procs-title" className="section-title">
-          Процедуры и цены
+          Направления и цены
         </h2>
         <p className="lead">Цена приёма известна заранее и не меняется на месте. Оплата наличными, картой, Click или Payme.</p>
       </div>
-      <div className="procs__groups">
-        {directions.map((dir) => (
-          <div key={dir} className="procs__group">
-            <h3 className="procs__dir">{dir}</h3>
-            <table className="procs__table">
-              <caption className="visually-hidden">{dir}</caption>
-              <thead className="visually-hidden">
-                <tr>
-                  <th scope="col">Процедура</th>
-                  <th scope="col">Врач</th>
-                  <th scope="col">Цена</th>
-                </tr>
-              </thead>
-              <tbody>
-                {procedures
-                  .filter((p) => p.direction === dir)
-                  .map((p) => {
-                    const doc = doctors.find((d) => d.procedures.includes(p.slug))!;
-                    return (
-                      <tr key={p.slug} className="procs__row">
-                        <th scope="row" className="procs__name">
-                          {p.name}
-                        </th>
-                        <td className="procs__doc">{doc.name}</td>
-                        <td className="procs__price num">{formatPrice(p.price)}</td>
-                      </tr>
-                    );
-                  })}
-              </tbody>
-            </table>
-          </div>
-        ))}
-      </div>
+      <ul className="procs__grid">
+        {directions.map((dir) => {
+          const items = procedures.filter((p) => p.direction === dir);
+          const doc = doctors.find((d) => d.procedures.includes(items[0].slug))!;
+          return (
+            <li key={dir} className="card procs__card">
+              <div className="card__top">
+                <span className="card__icon">
+                  <Icon name={directionIcon[dir] ?? 'heart'} />
+                </span>
+                <span className="card__meta num">
+                  <Icon name="clock" className="icon icon--sm" />
+                  {doc.sessionMinutes} мин
+                </span>
+              </div>
+              <h3 className="card__title">{dir}</h3>
+              <p className="card__text">
+                {doc.name}, {doc.specialty.toLowerCase().startsWith('лор') ? doc.specialty : doc.specialty.toLowerCase()}
+              </p>
+              <dl className="card__prices">
+                {items.map((p) => (
+                  <div key={p.slug}>
+                    <dt>{p.name}</dt>
+                    <dd className="num">{formatPrice(p.price)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <BookLink doctor={doc.name} className="card__link" cursor="Записаться">
+                Записаться к врачу
+                <Icon name="arrow" className="icon icon--sm" />
+              </BookLink>
+            </li>
+          );
+        })}
+      </ul>
     </section>
   );
 }
 
 const steps = [
-  ['Выбираете врача и время', 'В Telegram-боте: врач, процедура, день, свободный час. Звонить не нужно.'],
-  ['Получаете напоминание', 'За сутки и за два часа до приёма бот пришлёт адрес и кнопку «Приду».'],
-  ['Приходите к своему часу', 'Время закреплено только за вами: следующий пациент записан после окончания вашего приёма.'],
-  ['Записываетесь снова в один тап', 'Повторный визит к тому же врачу — из истории записей в боте.'],
-];
+  ['Выбираете врача и время', 'В Telegram-боте: врач, процедура, день, свободный час. Звонить не нужно.', 'calendar'],
+  ['Получаете напоминание', 'За сутки и за два часа до приёма бот пришлёт адрес и кнопку «Приду».', 'telegram'],
+  ['Приходите к своему часу', 'Время закреплено за вами: следующий пациент записан после окончания вашего приёма.', 'clock'],
+  ['Записываетесь снова', 'Повторный визит к тому же врачу — в один тап из истории записей в боте.', 'restore'],
+] as const;
 
 export function Visit() {
   return (
     <section className="section visit" data-theme="day" aria-labelledby="visit-title">
-      <h2 id="visit-title" className="section-title">
-        Как проходит визит
-      </h2>
+      <div className="section-head">
+        <h2 id="visit-title" className="section-title">
+          Как проходит визит
+        </h2>
+      </div>
       <ol className="visit__steps">
-        {steps.map(([t, d], i) => (
-          <li key={t} className="visit__step">
-            <span className="visit__n num" aria-hidden="true">
-              {i + 1}
-            </span>
-            <h3 className="visit__t">{t}</h3>
-            <p className="visit__d">{d}</p>
+        {steps.map(([t, d, icon], i) => (
+          <li key={t} className="card visit__step">
+            <div className="card__top">
+              <span className="card__icon">
+                <Icon name={icon} />
+              </span>
+              <span className="visit__n num" aria-hidden="true">
+                {i + 1}
+              </span>
+            </div>
+            <h3 className="card__title">{t}</h3>
+            <p className="card__text">{d}</p>
           </li>
         ))}
       </ol>
@@ -80,20 +90,27 @@ export function Visit() {
 
 export function Contacts() {
   return (
-    <footer className="section contacts" id="kontakty" data-theme="evening" aria-labelledby="contacts-title">
+    <footer className="contacts" id="kontakty" data-theme="evening" aria-labelledby="contacts-title">
       <div id="zapis" />
-      <h2 id="contacts-title" className="contacts__title">
-        Следующий свободный час может быть вашим
-      </h2>
-      <BookLink className="slot-btn slot-btn--free contacts__cta">Записаться в Telegram</BookLink>
+      <div className="contacts__hero">
+        <h2 id="contacts-title" className="contacts__title">
+          Следующий свободный час может быть вашим
+        </h2>
+        <BookLink className="slot-btn slot-btn--free">Записаться в Telegram</BookLink>
+      </div>
 
       <div className="contacts__grid">
-        <div>
-          <h3 className="contacts__h">Адрес</h3>
-          <p>{clinic.address}</p>
-          <p className="contacts__muted">{clinic.landmark}</p>
+        <div className="contacts__col">
+          <h3 className="contacts__h">Контакты</h3>
+          <p className="contacts__line">
+            <Icon name="pin" />
+            <span>
+              {clinic.address}
+              <span className="contacts__muted">{clinic.landmark}</span>
+            </span>
+          </p>
         </div>
-        <div>
+        <div className="contacts__col">
           <h3 className="contacts__h">Часы работы</h3>
           <dl className="contacts__hours">
             {clinic.hours.map(([d, h]) => (
@@ -104,10 +121,25 @@ export function Contacts() {
             ))}
           </dl>
         </div>
-        <div>
-          <h3 className="contacts__h">Телефон</h3>
-          <p className="num">{clinic.phone}</p>
-          <p className="contacts__muted">Запись по телефону — в рабочие часы, в боте — круглосуточно.</p>
+        <div className="contacts__col">
+          <h3 className="contacts__h">Направления</h3>
+          <ul className="contacts__list">
+            {[...new Set(procedures.map((p) => p.direction))].map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="contacts__col">
+          <div className="contacts__social">
+            <a href="#zapis" className="contacts__round" aria-label="Telegram (бот подключим на этапе 4)">
+              <Icon name="telegram" />
+            </a>
+            <a href="#kontakty" className="contacts__round" aria-label="Instagram (ссылка появится позже)">
+              <Icon name="instagram" />
+            </a>
+          </div>
+          <h3 className="contacts__h">Регистратура</h3>
+          <p className="contacts__phone num">{clinic.phone}</p>
         </div>
       </div>
 

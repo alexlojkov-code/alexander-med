@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Geologica, Literata } from 'next/font/google';
+import { Geologica } from 'next/font/google';
 import './globals.css';
 
 const display = Geologica({
@@ -9,14 +9,6 @@ const display = Geologica({
   axes: ['CRSV', 'SHRP', 'slnt'],
 });
 
-const text = Literata({
-  subsets: ['latin', 'cyrillic'],
-  variable: '--font-text',
-  display: 'swap',
-  axes: ['opsz'],
-  style: ['normal', 'italic'],
-});
-
 export const metadata: Metadata = {
   title: 'Alexander Med — клиника в Юнусабаде, запись к врачу на точное время',
   description:
@@ -24,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#E7E9E4',
+  themeColor: '#DDE3F3',
   width: 'device-width',
   initialScale: 1,
 };
@@ -34,7 +26,7 @@ const boot = `document.documentElement.classList.add('js');`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
+    <html lang="ru" className={display.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
       </head>

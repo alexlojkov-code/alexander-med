@@ -1,25 +1,30 @@
-/* Alexander Med — направление A «Час врача». Токены из DESIGN.md §3. */
+/* Alexander Med — «Час врача», визуальный слой по референсу владельца (DESIGN.md §2.1). */
 :root {
-  --talc: #e7e9e4;
-  --graphite: #1e2422;
-  --malachite: #0e5c4a;
-  --sage: #a9b8ae;
-  --amber: #f2b33d;
-  --coat: #fafbf9;
+  --haze: #dde3f3;
+  --periwinkle: #c7d1ee;
+  --cobalt: #2d5bd7;
+  --cobalt-soft: #e4eafb;
+  --night: #141a33;
+  --white: #ffffff;
+  --glass: rgb(255 255 255 / 0.55);
+  --glass-line: rgb(255 255 255 / 0.75);
 
-  /* Тема секции: меняется при скролле «утро → день → вечер» (ThemeDriver). */
-  --bg: var(--talc);
-  --fg: var(--graphite);
-  --muted: rgb(30 36 34 / 0.64);
-  --line: rgb(30 36 34 / 0.16);
+  /* Тон секции меняет ThemeDriver при скролле. */
+  --bg: var(--haze);
+  --fg: var(--night);
+  --muted: rgb(20 26 51 / 0.62);
+  --line: rgb(20 26 51 / 0.1);
 
   --gutter: 16px;
+  --radius-card: 24px;
+  --radius-panel: 32px;
+  --shadow-soft: 0 24px 60px -28px rgb(45 91 215 / 0.35), 0 2px 6px rgb(20 26 51 / 0.04);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --header-h: 72px;
+  --header-h: 76px;
 }
 
 @media (min-width: 768px) {
-  :root { --gutter: 40px; }
+  :root { --gutter: 32px; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -39,24 +44,23 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-text), Georgia, serif;
-  font-size: 18px;
-  line-height: 1.6;
-  font-optical-sizing: auto;
-  text-rendering: optimizeLegibility;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 350;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
-h1, h2, h3 { font-family: var(--font-display), system-ui, sans-serif; font-weight: 400; margin: 0; }
+h1, h2, h3 { font-weight: 400; margin: 0; }
 p { margin: 0; }
 a { color: inherit; }
-button { font: inherit; color: inherit; }
+button, select { font: inherit; color: inherit; }
 
 :focus-visible {
-  outline: 3px solid var(--amber);
+  outline: 3px solid var(--cobalt);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 8px;
 }
 
 .visually-hidden {
@@ -68,62 +72,66 @@ button { font: inherit; color: inherit; }
 .skip-link {
   position: fixed; left: var(--gutter); top: 12px; z-index: 100;
   transform: translateY(-200%);
-  background: var(--amber); color: var(--graphite);
+  background: var(--night); color: var(--white);
   padding: 10px 18px; border-radius: 999px; text-decoration: none;
-  font-family: var(--font-display);
 }
 .skip-link:focus-visible { transform: none; }
 
-/* Знак-слот: единственная скруглённая фигура. Кнопки записи — слоты. */
+/* Кнопки — пилюли-слоты. */
 .slot-btn {
-  --h: 56px;
+  --h: 54px;
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: var(--h);
   padding: 0 28px;
   border-radius: 999px;
-  border: 1.5px solid transparent;
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-size: 17px; font-weight: 500; letter-spacing: 0.005em;
+  border: 1px solid transparent;
+  font-size: 16px; font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out), color 200ms var(--ease-out);
+  transition: transform 160ms var(--ease-out), background-color 200ms var(--ease-out), color 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out);
   -webkit-tap-highlight-color: transparent;
   user-select: none;
 }
 .slot-btn:active { transform: scale(0.97); }
-.slot-btn--free { background: var(--amber); color: var(--graphite); }
-.slot-btn--free:focus-visible { outline-color: var(--fg); }
+.slot-btn--free { background: var(--cobalt); color: var(--white); box-shadow: 0 10px 24px -10px rgb(45 91 215 / 0.7); }
+.slot-btn--dark { background: var(--night); color: var(--white); }
+.slot-btn--glass { background: rgb(255 255 255 / 0.7); color: var(--night); border-color: var(--glass-line); }
 .slot-btn--line { border-color: currentColor; background: transparent; }
+.slot-btn--free:focus-visible, .slot-btn--dark:focus-visible { outline-color: var(--night); box-shadow: 0 0 0 3px var(--white); }
 
 @media (hover: hover) and (pointer: fine) {
-  .slot-btn--free:hover { background: #f6c25e; }
+  .slot-btn--free:hover { background: #244dc0; }
+  .slot-btn--dark:hover { background: #222a4d; }
+  .slot-btn--glass:hover { background: var(--white); }
   .slot-btn--line:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 }
 
 .section {
   position: relative;
   z-index: 1;
-  padding: clamp(96px, 14vw, 200px) var(--gutter);
+  padding: clamp(88px, 12vw, 168px) var(--gutter);
 }
 
 .section-title {
-  font-size: clamp(42px, 7vw, 101px);
-  line-height: 0.98;
+  font-size: clamp(38px, 5.4vw, 76px);
+  line-height: 1.02;
   letter-spacing: -0.035em;
-  font-weight: 300;
-  max-width: 14ch;
+  font-weight: 400;
+  max-width: 16ch;
 }
 
 .lead {
-  font-size: clamp(18px, 1.6vw, 22px);
-  line-height: 1.6;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.55;
   max-width: 34em;
   color: var(--muted);
 }
 
-.num { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+.num { font-variant-numeric: tabular-nums; }
 
-/* Прелоадер и курсор видимы только при включённом JS. */
+.icon { width: 22px; height: 22px; flex: none; }
+
 html:not(.js) .preloader, html:not(.js) .cursor { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
