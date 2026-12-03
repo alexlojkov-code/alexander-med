@@ -1,0 +1,22 @@
+# Локальная база для разработки: Postgres 17 на порту 5434.
+# Своё имя проекта: на машине есть другой alexander-med (папка «проекты antigravity») со своим контейнером.
+name: alexander-med-cloude
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: alexander-med-cloude-db
+    environment:
+      POSTGRES_USER: am
+      POSTGRES_PASSWORD: am
+      POSTGRES_DB: alexander_med
+    ports:
+      - "5434:5432"
+    volumes:
+      - am-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U am -d alexander_med"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  am-pgdata:
