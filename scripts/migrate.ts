@@ -12,7 +12,7 @@ if (!url) {
 
 const dir = join(import.meta.dirname, '..', 'db', 'migrations');
 const client = new pg.Client({
-  connectionString: url,
+  connectionString: url.replace(/sslmode=(require|prefer|verify-ca)/, 'sslmode=verify-full'),
   ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: true },
 });
 await client.connect();

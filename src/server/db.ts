@@ -15,13 +15,16 @@ export class DbNotConfiguredError extends Error {
 
 export const hasDb = () => Boolean(process.env.DATABASE_URL);
 
+/** Neon отдаёт sslmode=require; явно просим полную проверку сертификата (так pg и работает, но без предупреждения). */
+export const strictSsl = (url: string) => url.replace(/sslmode=(require|prefer|verify-ca)/, 'sslmode=verify-full');
+
 const g = globalThis as typeof globalThis & { __amPool?: pg.Pool };
 
 export function pool() {
   const url = process.env.DATABASE_URL;
   if (!url) throw new DbNotConfiguredError();
   g.__amPool ??= new pg.Pool({
-    connectionString: url,
+    connectionString: strictSsl(url),
     max: 5,
     ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: true },
   });

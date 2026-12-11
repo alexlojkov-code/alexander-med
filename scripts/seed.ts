@@ -13,7 +13,7 @@ if (!url) {
   process.exit(1);
 }
 const reset = process.argv.includes('--reset');
-const c = new pg.Client({ connectionString: url, ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: true } });
+const c = new pg.Client({ connectionString: url.replace(/sslmode=(require|prefer|verify-ca)/, 'sslmode=verify-full'), ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: true } });
 await c.connect();
 
 const { rows } = await c.query('SELECT count(*)::int AS n FROM doctors');

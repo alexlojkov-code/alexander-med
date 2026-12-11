@@ -47,7 +47,7 @@ if (password.length < 10) {
   process.exit(1);
 }
 
-const c = new pg.Client({ connectionString: url, ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: true } });
+const c = new pg.Client({ connectionString: url.replace(/sslmode=(require|prefer|verify-ca)/, 'sslmode=verify-full'), ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: true } });
 await c.connect();
 await c.query(
   `INSERT INTO admins (login, password_hash, full_name, role) VALUES ($1, $2, $3, $4)
